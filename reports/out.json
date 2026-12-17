@@ -20,7 +20,23 @@
       "line": 11,
       "snippet": "with open(proof, \"w\") as f:",
       "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-008",
+      "severity": "low",
+      "file": "reqeusts-1.0.0/setup.py",
+      "line": 0,
+      "snippet": "",
+      "explanation": "Métadonnées pauvres, champs absents : author, url, description, license"
+    },
+    {
+      "rule": "SC-009",
+      "severity": "high",
+      "file": "(nom du paquet)",
+      "line": 0,
+      "snippet": "reqeusts",
+      "explanation": "Nom très proche du paquet populaire 'requests' (distance d'édition, distance 1) : typosquatting possible"
     }
   ],
-  "timestamp": "2026-12-17T16:52:57.997205+00:00"
+  "timestamp": "2026-12-17T18:40:24.576738+00:00"
 }

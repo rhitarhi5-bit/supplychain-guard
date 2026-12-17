@@ -1,6 +1,8 @@
 """Moteur d'analyse statique (ast). Le code analysé n'est JAMAIS exécuté."""
 import ast
 from pathlib import Path
+import email.parser
+import tomllib  # Python 3.11 minimum : vérifie avec `python --version`
 
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv"}
 MAX_FILE_BYTES = 2 * 1024 * 1024  # on ignore les fichiers > 2 Mo
@@ -264,4 +266,131 @@ def scan_directory(root) -> list:
         ctx = Ctx(rel, source, tree)
         for rule in RULES:
             findings.extend(rule(tree, ctx))
+    for rule in FILE_RULES:
+        findings.extend(rule(root))
     return findings
+# ---------------------------------------------------------------- RÈGLES SUR FICHIERS
+
+def _read_small(path: Path):
+    try:
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > MAX_FILE_BYTES:
+            return None
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+
+
+# SC-006 : fichiers .pth contenant du code exécutable (lancé à CHAQUE démarrage de Python)
+def rule_sc006(root: Path):
+    out = []
+    for p in sorted(root.rglob("*.pth")):
+        rel = p.relative_to(root)
+        if any(part in SKIP_DIRS for part in rel.parts):
+            continue
+        text = _read_small(p)
+        if text is None:
+            continue
+        for i, line in enumerate(text.splitlines(), 1):
+            s = line.strip()
+            if s.startswith(("import ", "import\t")):
+                out.append(make_finding(
+                    "SC-006", "high", rel.as_posix(), i, s[:200],
+                    "Un fichier .pth avec une ligne 'import' exécute du code à "
+                    "chaque démarrage de Python",
+                ))
+    return out
+
+
+# SC-008 : métadonnées pauvres
+META_FIELDS = ("author", "url", "description", "license")
+
+
+def _meta_from_pkginfo(text):
+    msg = email.parser.Parser().parsestr(text)
+
+    def ok(*keys):
+        for k in keys:
+            v = (msg.get(k) or "").strip()
+            if v and v.upper() != "UNKNOWN":
+                return True
+        return False
+
+    return {
+        "author": ok("Author", "Author-email"),
+        "url": ok("Home-page", "Project-URL"),
+        "description": ok("Summary"),
+        "license": ok("License", "License-Expression", "License-File"),
+    }
+
+
+def _meta_from_pyproject(text):
+    try:
+        project = tomllib.loads(text).get("project")
+    except (tomllib.TOMLDecodeError, ValueError):
+        return None
+    if not project:
+        return None
+    return {
+        "author": bool(project.get("authors") or project.get("maintainers")),
+        "url": bool(project.get("urls")),
+        "description": bool(project.get("description")),
+        "license": bool(project.get("license")),
+    }
+
+
+def _meta_from_setup_py(text):
+    try:
+        tree = ast.parse(text)
+    except (SyntaxError, ValueError, RecursionError, MemoryError):
+        return None
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and (_dotted(node.func) or "").split(".")[-1] == "setup":
+            if any(k.arg is None for k in node.keywords):
+                return None  # **kwargs : impossible de savoir
+            kws = {k.arg for k in node.keywords}
+            return {
+                "author": bool(kws & {"author", "author_email", "maintainer"}),
+                "url": bool(kws & {"url", "project_urls", "download_url"}),
+                "description": "description" in kws,
+                "license": "license" in kws,
+            }
+    return None
+
+
+def _find_metadata(root: Path):
+    candidates = [root] + sorted(
+        d for d in root.iterdir()
+        if d.is_dir() and not d.is_symlink() and d.name not in SKIP_DIRS
+    )
+    readers = (
+        ("PKG-INFO", _meta_from_pkginfo),
+        ("pyproject.toml", _meta_from_pyproject),
+        ("setup.py", _meta_from_setup_py),
+    )
+    for cand in candidates:
+        for fname, reader in readers:
+            text = _read_small(cand / fname)
+            if text is None:
+                continue
+            md = reader(text)
+            if md is not None:
+                return md, (cand / fname).relative_to(root).as_posix()
+    return None
+
+
+def rule_sc008(root: Path):
+    found = _find_metadata(root)
+    if not found:
+        return []
+    md, rel = found
+    missing = [k for k in META_FIELDS if not md.get(k)]
+    if len(missing) >= 3:
+        return [make_finding(
+            "SC-008", "low", rel, 0, "",
+            "Métadonnées pauvres, champs absents : " + ", ".join(missing),
+        )]
+    return []
+
+
+FILE_RULES = [rule_sc006, rule_sc008]
+

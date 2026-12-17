@@ -64,5 +64,9 @@ def test_sc007_read_is_ignored(tmp_path):
 
 
 def test_clean_setup_has_no_findings(tmp_path):
-    code = "from setuptools import setup\nsetup(name='a', version='1.0')\n"
+    code = (
+        "from setuptools import setup\n"
+        "setup(name='a', version='1.0', author='x', url='https://x.org',\n"
+        "      description='d', license='MIT')\n"
+    )
     assert scan_code(tmp_path, code) == []

@@ -11,6 +11,7 @@ from pathlib import Path
 from .extract import ExtractionError, extract_archive
 from .fetch import FetchError, fetch_package
 from .rules.static_rules import scan_directory
+from .typosquat import check_name
 
 EXIT_CODES = {"LOW": 0, "MEDIUM": 1, "HIGH": 2}
 EXIT_ERROR = 3
@@ -78,9 +79,9 @@ def main(argv=None) -> int:
         if archive.is_file():
             tmp_dirs.append(root)
 
-        findings = run_scan(root)
-        score, verdict = compute_verdict(findings)
         name, version = name_version(archive.name)
+        findings = run_scan(root) + check_name(name)
+        score, verdict = compute_verdict(findings)
         result = {
             "package": name,
             "version": version,
