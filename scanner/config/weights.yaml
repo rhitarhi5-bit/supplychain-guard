@@ -1,0 +1,26 @@
+# Poids par règle : points ajoutés par finding
+weights:
+  SC-000: 10
+  SC-001: 30
+  SC-002: 35
+  SC-003: 10
+  SC-004: 30
+  SC-005: 20
+  SC-006: 40
+  SC-007: 15
+  SC-008: 5
+  SC-009: 30
+
+# Plafond : une même règle compte au maximum N occurrences
+max_occurrences: 3
+
+# Multiplicateur selon la gravité du finding
+severity_multiplier:
+  high: 1.0
+  medium: 0.6
+  low: 0.3
+
+# Seuils du verdict
+thresholds:
+  medium: 30
+  high: 60

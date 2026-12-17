@@ -12,6 +12,7 @@ from .extract import ExtractionError, extract_archive
 from .fetch import FetchError, fetch_package
 from .rules.static_rules import scan_directory
 from .typosquat import check_name
+from .scoring import compute_verdict
 
 EXIT_CODES = {"LOW": 0, "MEDIUM": 1, "HIGH": 2}
 EXIT_ERROR = 3
@@ -37,20 +38,68 @@ def run_scan(root: Path) -> list:
     return scan_directory(root)
 
 
-def compute_verdict(findings: list):
-    """Placeholder du scoring (étape 4)."""
-    return 0, "LOW"
+
+RECOMMENDATION = {
+    "LOW": "Installation autorisée (vérifier que la version est épinglée).",
+    "MEDIUM": "Revue manuelle requise avant installation.",
+    "HIGH": "REJETER : ne pas installer ce paquet.",
+}
 
 
 def write_md(result: dict, path: Path) -> None:
     lines = [
         f"# Rapport de scan : {result['package']} {result['version']}",
-        f"- Verdict : **{result['verdict']}** (score {result['score']})",
-        f"- SHA-256 : `{result.get('sha256', '')}`",
-        f"- Findings : {len(result['findings'])}",
+        "",
+        f"- **Verdict : {result['verdict']}** (score {result['score']}/100)",
+        f"- **Recommandation** : {RECOMMENDATION[result['verdict']]}",
+        f"- SHA-256 : `{result.get('sha256') or 'n/a'}`",
+        f"- Date : {result['timestamp']}",
+        f"- Nombre de findings : {len(result['findings'])}",
+        "",
     ]
+    if result["findings"]:
+        lines += [
+            "## Éléments suspects",
+            "",
+            "| Règle | Gravité | Fichier | Ligne | Explication |",
+            "|---|---|---|---|---|",
+        ]
+        for f in result["findings"]:
+            expl = f["explanation"].replace("|", "\\|")
+            lines.append(
+                f"| {f['rule']} | {f['severity']} | `{f['file']}` | "
+                f"{f['line']} | {expl} |"
+            )
+        lines += ["", "## Extraits de code", ""]
+        for f in result["findings"]:
+            if f["snippet"]:
+                lines += [
+                    f"**{f['rule']}**, `{f['file']}` ligne {f['line']} :",
+                    "```python",
+                    f["snippet"],
+                    "```",
+                    "",
+                ]
+    else:
+        lines.append("Aucun élément suspect détecté.")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+def append_audit(result: dict, path="reports/audit_log.jsonl") -> None:
+    entry = {
+        "timestamp": result["timestamp"],
+        "package": result["package"],
+        "version": result["version"],
+        "sha256": result.get("sha256"),
+        "score": result["score"],
+        "verdict": result["verdict"],
+        "decision": {"LOW": "ACCEPT", "MEDIUM": "REVIEW", "HIGH": "REJECT"}[result["verdict"]],
+        "rules": sorted({f["rule"] for f in result["findings"]}),
+    }
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with open(p, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")    
 
 
 def main(argv=None) -> int:
@@ -98,7 +147,8 @@ def main(argv=None) -> int:
             out.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
         if args.md_out:
             write_md(result, Path(args.md_out))
-
+            
+        append_audit(result)
         print(f"[{verdict}] {name} {version} - score {score} - {len(findings)} finding(s)")
         return EXIT_CODES[verdict]
 

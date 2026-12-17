@@ -2,8 +2,8 @@
   "package": "reqeusts",
   "version": "1.0.0",
   "sha256": "d5a6a59aaab90ba452c2dc9b852cec3a383541cef7c9ff56185a6b415eab125e",
-  "score": 0,
-  "verdict": "LOW",
+  "score": 76,
+  "verdict": "HIGH",
   "findings": [
     {
       "rule": "SC-002",
@@ -38,5 +38,5 @@
       "explanation": "Nom très proche du paquet populaire 'requests' (distance d'édition, distance 1) : typosquatting possible"
     }
   ],
-  "timestamp": "2026-12-17T18:40:24.576738+00:00"
+  "timestamp": "2026-12-17T22:21:45.324942+00:00"
 }

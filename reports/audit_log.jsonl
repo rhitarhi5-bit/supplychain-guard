@@ -1,0 +1,1 @@
+{"timestamp": "2026-12-17T22:21:45.324942+00:00", "package": "reqeusts", "version": "1.0.0", "sha256": "d5a6a59aaab90ba452c2dc9b852cec3a383541cef7c9ff56185a6b415eab125e", "score": 76, "verdict": "HIGH", "decision": "REJECT", "rules": ["SC-002", "SC-007", "SC-008", "SC-009"]}
