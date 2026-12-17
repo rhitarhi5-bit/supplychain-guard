@@ -1,0 +1,130 @@
+{
+  "package": "pip",
+  "version": "unknown",
+  "sha256": null,
+  "score": 0,
+  "verdict": "LOW",
+  "findings": [
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_internal/cli/main_parser.py",
+      "line": 102,
+      "snippet": "proc = subprocess.run(pip_cmd)",
+      "explanation": "Exécution de commande système via subprocess.run()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_internal/commands/configuration.py",
+      "line": 248,
+      "snippet": "subprocess.check_call(f'{editor} \"{fname}\"', shell=True)",
+      "explanation": "Exécution de commande système via subprocess.check_call()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_internal/network/auth.py",
+      "line": 138,
+      "snippet": "res = subprocess.run(  # noqa: UP022",
+      "explanation": "Exécution de commande système via subprocess.run()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_internal/network/auth.py",
+      "line": 171,
+      "snippet": "subprocess.run(",
+      "explanation": "Exécution de commande système via subprocess.run()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_internal/network/session.py",
+      "line": 157,
+      "snippet": "rustc_output = subprocess.check_output(",
+      "explanation": "Exécution de commande système via subprocess.check_output()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_internal/utils/subprocess.py",
+      "line": 129,
+      "snippet": "proc = subprocess.Popen(",
+      "explanation": "Exécution de commande système via subprocess.Popen()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_vendor/distlib/util.py",
+      "line": 1785,
+      "snippet": "p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)",
+      "explanation": "Exécution de commande système via subprocess.Popen()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_vendor/distro/distro.py",
+      "line": 1165,
+      "snippet": "stdout = subprocess.check_output(cmd, stderr=subprocess.DEVNULL)",
+      "explanation": "Exécution de commande système via subprocess.check_output()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_vendor/distro/distro.py",
+      "line": 1202,
+      "snippet": "stdout = subprocess.check_output(cmd, stderr=subprocess.DEVNULL)",
+      "explanation": "Exécution de commande système via subprocess.check_output()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_vendor/distro/distro.py",
+      "line": 1213,
+      "snippet": "stdout = subprocess.check_output(\"oslevel\", stderr=subprocess.DEVNULL)",
+      "explanation": "Exécution de commande système via subprocess.check_output()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_vendor/packaging/_musllinux.py",
+      "line": 52,
+      "snippet": "proc = subprocess.run([ld], check=False, stderr=subprocess.PIPE, text=True)",
+      "explanation": "Exécution de commande système via subprocess.run()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_vendor/packaging/tags.py",
+      "line": 608,
+      "snippet": "version_str = subprocess.run(",
+      "explanation": "Exécution de commande système via subprocess.run()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_vendor/pyproject_hooks/_impl.py",
+      "line": 83,
+      "snippet": "check_call(cmd, cwd=cwd, env=env)",
+      "explanation": "Exécution de commande système via subprocess.check_call()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_vendor/pyproject_hooks/_impl.py",
+      "line": 99,
+      "snippet": "check_output(cmd, cwd=cwd, env=env, stderr=STDOUT)",
+      "explanation": "Exécution de commande système via subprocess.check_output()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "_vendor/rich/ansi.py",
+      "line": 229,
+      "snippet": "pty.spawn(sys.argv[1:], read)",
+      "explanation": "Exécution de commande système via pty.spawn()"
+    }
+  ],
+  "timestamp": "2026-12-17T16:49:45.187766+00:00"
+}

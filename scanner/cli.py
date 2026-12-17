@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .extract import ExtractionError, extract_archive
 from .fetch import FetchError, fetch_package
+from .rules.static_rules import scan_directory
 
 EXIT_CODES = {"LOW": 0, "MEDIUM": 1, "HIGH": 2}
 EXIT_ERROR = 3
@@ -32,8 +33,7 @@ def name_version(filename: str):
 
 
 def run_scan(root: Path) -> list:
-    """Point d'entrée des règles (étape 3). Pour l'instant : aucune règle."""
-    return []
+    return scan_directory(root)
 
 
 def compute_verdict(findings: list):
@@ -112,4 +112,3 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-    
