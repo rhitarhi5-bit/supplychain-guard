@@ -6,6 +6,142 @@
   "verdict": "LOW",
   "findings": [
     {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/build_env/venv.py",
+      "line": 117,
+      "snippet": "os.environ.update({\"PATH\": os.pathsep.join(new_path), \"PYTHONPATH\": \"\"})",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/build_env/venv.py",
+      "line": 109,
+      "snippet": "name: os.environ.get(name, None) for name in (\"PATH\", \"PYTHONPATH\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/build_env/venv.py",
+      "line": 129,
+      "snippet": "os.environ[varname] = old_value",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/build_env/venv.py",
+      "line": 127,
+      "snippet": "os.environ.pop(varname, None)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/build_env/virtual.py",
+      "line": 106,
+      "snippet": "os.environ.update(",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/build_env/virtual.py",
+      "line": 95,
+      "snippet": "name: os.environ.get(name, None)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/build_env/virtual.py",
+      "line": 124,
+      "snippet": "os.environ[varname] = old_value",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/build_env/virtual.py",
+      "line": 122,
+      "snippet": "os.environ.pop(varname, None)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/build_env/virtual.py",
+      "line": 61,
+      "snippet": "with open(",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/autocompletion.py",
+      "line": 19,
+      "snippet": "if \"PIP_AUTO_COMPLETE\" not in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/autocompletion.py",
+      "line": 26,
+      "snippet": "cword = int(os.environ[\"COMP_CWORD\"])",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/autocompletion.py",
+      "line": 23,
+      "snippet": "if not os.environ.get(\"COMP_WORDS\") or not os.environ.get(\"COMP_CWORD\"):",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/autocompletion.py",
+      "line": 23,
+      "snippet": "if not os.environ.get(\"COMP_WORDS\") or not os.environ.get(\"COMP_CWORD\"):",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/autocompletion.py",
+      "line": 25,
+      "snippet": "cwords = os.environ[\"COMP_WORDS\"].split()[1:]",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/base_command.py",
+      "line": 220,
+      "snippet": "if options.python and \"_PIP_RUNNING_IN_SUBPROCESS\" not in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/base_command.py",
+      "line": 231,
+      "snippet": "os.environ[\"PIP_NO_INPUT\"] = \"1\"",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/base_command.py",
+      "line": 234,
+      "snippet": "os.environ[\"PIP_EXISTS_ACTION\"] = \" \".join(options.exists_action)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
       "rule": "SC-001",
       "severity": "high",
       "file": "_internal/cli/main_parser.py",
@@ -14,12 +150,212 @@
       "explanation": "Exécution de commande système via subprocess.run()"
     },
     {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/main_parser.py",
+      "line": 83,
+      "snippet": "if general_options.python and \"_PIP_RUNNING_IN_SUBPROCESS\" not in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/main_parser.py",
+      "line": 99,
+      "snippet": "os.environ[\"_PIP_RUNNING_IN_SUBPROCESS\"] = \"1\"",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/parser.py",
+      "line": 353,
+      "snippet": "or \"NO_COLOR\" in os.environ",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/parser.py",
+      "line": 352,
+      "snippet": "or bool(strtobool(os.environ.get(\"PIP_NO_COLOR\", \"no\") or \"no\"))",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/cli/req_command.py",
+      "line": 76,
+      "snippet": "return os.environ.get(\"_PIP_IN_BUILD_IGNORE_CONSTRAINTS\") == \"1\"",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
       "rule": "SC-001",
       "severity": "high",
       "file": "_internal/commands/configuration.py",
       "line": 248,
       "snippet": "subprocess.check_call(f'{editor} \"{fname}\"', shell=True)",
       "explanation": "Exécution de commande système via subprocess.check_call()"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/commands/configuration.py",
+      "line": 284,
+      "snippet": "elif \"VISUAL\" in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/commands/configuration.py",
+      "line": 285,
+      "snippet": "return os.environ[\"VISUAL\"]",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/commands/configuration.py",
+      "line": 286,
+      "snippet": "elif \"EDITOR\" in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/commands/configuration.py",
+      "line": 287,
+      "snippet": "return os.environ[\"EDITOR\"]",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_internal/commands/debug.py",
+      "line": 57,
+      "snippet": "__import__(f\"pip._vendor.{module_name}\", globals(), locals(), level=0)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/commands/debug.py",
+      "line": 186,
+      "snippet": "show_value(\"REQUESTS_CA_BUNDLE\", os.environ.get(\"REQUESTS_CA_BUNDLE\"))",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/commands/debug.py",
+      "line": 187,
+      "snippet": "show_value(\"CURL_CA_BUNDLE\", os.environ.get(\"CURL_CA_BUNDLE\"))",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_internal/commands/install.py",
+      "line": 114,
+      "snippet": "__import__(module)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/commands/install.py",
+      "line": 487,
+      "snippet": "with open(options.json_report_file, \"w\", encoding=\"utf-8\") as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/configuration.py",
+      "line": 332,
+      "snippet": "for key, val in os.environ.items():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/configuration.py",
+      "line": 350,
+      "snippet": "env_config_file = os.environ.get(\"PIP_CONFIG_FILE\", None)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/configuration.py",
+      "line": 225,
+      "snippet": "with open(fname, \"w\") as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/exceptions.py",
+      "line": 346,
+      "snippet": "from http.client import RemoteDisconnected",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/index/collector.py",
+      "line": 14,
+      "snippet": "import urllib.parse",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_internal/locations/_distutils.py",
+      "line": 15,
+      "snippet": "__import__(\"_distutils_hack\").remove_shim()",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/metadata/__init__.py",
+      "line": 52,
+      "snippet": "return bool(strtobool(os.environ[\"_PIP_USE_IMPORTLIB_METADATA\"]))",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/models/index.py",
+      "line": 1,
+      "snippet": "import urllib.parse",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/models/link.py",
+      "line": 10,
+      "snippet": "import urllib.parse",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/models/link.py",
+      "line": 171,
+      "snippet": "import urllib.request",
+      "explanation": "Import du module réseau 'urllib.request'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/models/search_scope.py",
+      "line": 5,
+      "snippet": "import urllib.parse",
+      "explanation": "Import du module réseau 'urllib.parse'"
     },
     {
       "rule": "SC-001",
@@ -38,12 +374,276 @@
       "explanation": "Exécution de commande système via subprocess.run()"
     },
     {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/network/auth.py",
+      "line": 16,
+      "snippet": "import urllib.parse",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/network/auth.py",
+      "line": 136,
+      "snippet": "env = os.environ.copy()",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/network/auth.py",
+      "line": 169,
+      "snippet": "env = os.environ.copy()",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/network/auth.py",
+      "line": 207,
+      "snippet": "path = os.environ.get(\"PATH\", None)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/network/download.py",
+      "line": 11,
+      "snippet": "from http import HTTPStatus",
+      "explanation": "Import du module réseau 'http'"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/network/download.py",
+      "line": 213,
+      "snippet": "with open(filepath, \"wb\") as content_file:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
       "rule": "SC-001",
       "severity": "high",
       "file": "_internal/network/session.py",
       "line": 157,
       "snippet": "rustc_output = subprocess.check_output(",
       "explanation": "Exécution de commande système via subprocess.check_output()"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/network/session.py",
+      "line": 19,
+      "snippet": "import urllib.parse",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/network/session.py",
+      "line": 175,
+      "snippet": "user_data = os.environ.get(\"PIP_USER_AGENT_USER_DATA\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/network/utils.py",
+      "line": 3,
+      "snippet": "from urllib.parse import urlsplit",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/network/xmlrpc.py",
+      "line": 4,
+      "snippet": "import urllib.parse",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/operations/build/build_tracker.py",
+      "line": 18,
+      "snippet": "target = os.environ",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/operations/build/build_tracker.py",
+      "line": 44,
+      "snippet": "root = os.environ.get(\"PIP_BUILD_TRACKER\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/operations/build/build_tracker.py",
+      "line": 110,
+      "snippet": "with open(entry_path, \"w\", encoding=\"utf-8\") as fp:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/operations/install/wheel.py",
+      "line": 305,
+      "snippet": "if \"ENSUREPIP_OPTIONS\" not in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/operations/install/wheel.py",
+      "line": 318,
+      "snippet": "if \"ENSUREPIP_OPTIONS\" not in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/operations/install/wheel.py",
+      "line": 308,
+      "snippet": "if os.environ.get(\"ENSUREPIP_OPTIONS\", \"\") != \"altinstall\":",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/operations/install/wheel.py",
+      "line": 138,
+      "snippet": "Path(i).resolve() for i in os.environ.get(\"PATH\", \"\").split(os.pathsep)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/operations/install/wheel.py",
+      "line": 177,
+      "snippet": "i[0] == \"~\" for i in os.environ.get(\"PATH\", \"\").split(os.pathsep) if i",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/operations/install/wheel.py",
+      "line": 99,
+      "snippet": "with open(path, \"wb\") as script:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/operations/install/wheel.py",
+      "line": 365,
+      "snippet": "with open(self.dest_path, \"wb\") as dest:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/operations/install/wheel.py",
+      "line": 707,
+      "snippet": "with open(requested_path, \"wb\"):",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/req/req_file.py",
+      "line": 14,
+      "snippet": "import urllib.parse",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/req/req_file.py",
+      "line": 554,
+      "snippet": "value = os.getenv(var_name)",
+      "explanation": "Lecture d'une variable d'environnement (os.getenv)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/req/req_uninstall.py",
+      "line": 634,
+      "snippet": "with open(self.file, \"wb\") as fh:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/req/req_uninstall.py",
+      "line": 642,
+      "snippet": "with open(self.file, \"wb\") as fh:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/resolution/resolvelib/resolver.py",
+      "line": 91,
+      "snippet": "if \"PIP_RESOLVER_DEBUG\" in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/utils/deprecation.py",
+      "line": 53,
+      "snippet": "if os.environ.get(\"_PIP_TEST_ENV\", None):",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/utils/entrypoints.py",
+      "line": 54,
+      "snippet": "path_parts = os.path.normcase(os.environ.get(\"PATH\", \"\")).split(os.pathsep)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/utils/misc.py",
+      "line": 14,
+      "snippet": "import urllib.parse",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/utils/misc.py",
+      "line": 247,
+      "snippet": "if os.environ.get(\"PIP_NO_INPUT\"):",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/utils/misc.py",
+      "line": 815,
+      "snippet": "return any(name in os.environ for name in CI_ENVIRONMENT_VARIABLES)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/utils/misc.py",
+      "line": 239,
+      "snippet": "for action in os.environ.get(\"PIP_EXISTS_ACTION\", \"\").split():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/utils/pylock.py",
+      "line": 8,
+      "snippet": "from urllib.parse import urljoin, urlsplit",
+      "explanation": "Import du module réseau 'urllib.parse'"
     },
     {
       "rule": "SC-001",
@@ -54,12 +654,300 @@
       "explanation": "Exécution de commande système via subprocess.Popen()"
     },
     {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/utils/subprocess.py",
+      "line": 123,
+      "snippet": "env = os.environ.copy()",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/utils/unpacking.py",
+      "line": 350,
+      "snippet": "with open(path, \"wb\") as destfp:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/utils/unpacking.py",
+      "line": 154,
+      "snippet": "with open(fn, \"wb\") as destfp:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/utils/urls.py",
+      "line": 3,
+      "snippet": "import urllib.parse  # noqa: F401",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/utils/urls.py",
+      "line": 13,
+      "snippet": "import urllib.request",
+      "explanation": "Import du module réseau 'urllib.request'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/utils/urls.py",
+      "line": 24,
+      "snippet": "import urllib.request",
+      "explanation": "Import du module réseau 'urllib.request'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/vcs/git.py",
+      "line": 7,
+      "snippet": "import urllib.parse",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/vcs/git.py",
+      "line": 504,
+      "snippet": "import urllib.request",
+      "explanation": "Import du module réseau 'urllib.request'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/vcs/git.py",
+      "line": 83,
+      "snippet": "if os.environ.get(\"PIP_NO_INPUT\"):",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_internal/vcs/git.py",
+      "line": 284,
+      "snippet": "os.environ.get(\"PIP_NO_PARTIAL_CLONE_FOR_BROKEN_GIT_SERVER\", \"no\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_internal/vcs/mercurial.py",
+      "line": 78,
+      "snippet": "with open(repo_config, \"w\") as config_file:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_internal/vcs/versioncontrol.py",
+      "line": 9,
+      "snippet": "import urllib.parse",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/__init__.py",
+      "line": 33,
+      "snippet": "__import__(modulename, globals(), locals(), level=0)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/cachecontrol/filewrapper.py",
+      "line": 12,
+      "snippet": "from http.client import HTTPResponse",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/distlib/compat.py",
+      "line": 27,
+      "snippet": "from urllib import (urlretrieve, quote as _quote, unquote, url2pathname, pathname2url, ContentTooShortError,",
+      "explanation": "Import du module réseau 'urllib'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/distlib/compat.py",
+      "line": 69,
+      "snippet": "from urllib.parse import (urlparse, urlunparse, urljoin, quote, unquote, urlsplit, urlunsplit, splittype)",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/distlib/compat.py",
+      "line": 70,
+      "snippet": "from urllib.request import (urlopen, urlretrieve, Request, url2pathname, pathname2url, HTTPBasicAuthHandler,",
+      "explanation": "Import du module réseau 'urllib.request'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/distlib/compat.py",
+      "line": 74,
+      "snippet": "from urllib.error import HTTPError, URLError, ContentTooShortError",
+      "explanation": "Import du module réseau 'urllib.error'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/distlib/compat.py",
+      "line": 75,
+      "snippet": "import http.client as httplib",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/distlib/compat.py",
+      "line": 76,
+      "snippet": "import urllib.request as urllib2",
+      "explanation": "Import du module réseau 'urllib.request'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/distlib/compat.py",
+      "line": 73,
+      "snippet": "from urllib.request import HTTPSHandler",
+      "explanation": "Import du module réseau 'urllib.request'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/distlib/compat.py",
+      "line": 224,
+      "snippet": "path = os.environ.get(\"PATH\", os.defpath)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/distlib/compat.py",
+      "line": 235,
+      "snippet": "pathext = os.environ.get(\"PATHEXT\", \"\").split(os.pathsep)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/distlib/resources.py",
+      "line": 337,
+      "snippet": "__import__(package)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_vendor/distlib/resources.py",
+      "line": 66,
+      "snippet": "with open(result, 'wb') as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/distlib/scripts.py",
+      "line": 272,
+      "snippet": "source_date_epoch = os.environ.get('SOURCE_DATE_EPOCH')",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
       "rule": "SC-001",
       "severity": "high",
       "file": "_vendor/distlib/util.py",
       "line": 1785,
       "snippet": "p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, **kwargs)",
       "explanation": "Exécution de commande système via subprocess.Popen()"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/distlib/util.py",
+      "line": 16,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/distlib/util.py",
+      "line": 680,
+      "snippet": "mod = __import__(module_name)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/distlib/util.py",
+      "line": 1946,
+      "snippet": "if \"_PYTHON_HOST_PLATFORM\" in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/distlib/util.py",
+      "line": 772,
+      "snippet": "if os.name == 'nt' and 'LOCALAPPDATA' in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/distlib/util.py",
+      "line": 1947,
+      "snippet": "return os.environ[\"_PYTHON_HOST_PLATFORM\"]",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/distlib/util.py",
+      "line": 2009,
+      "snippet": "cross_compilation_target = os.environ.get('VSCMD_ARG_TGT_ARCH')",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "high",
+      "file": "_vendor/distlib/util.py",
+      "line": 1829,
+      "snippet": "fn = os.path.join(os.path.expanduser('~'), '.pypirc')",
+      "explanation": "Référence à un chemin sensible ('.pypirc')"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_vendor/distlib/util.py",
+      "line": 1895,
+      "snippet": "with open(fn, 'w') as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_vendor/distlib/util.py",
+      "line": 544,
+      "snippet": "outstream = open(outfile, 'wb')",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_vendor/distlib/util.py",
+      "line": 558,
+      "snippet": "with open(path, 'wb') as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
     },
     {
       "rule": "SC-001",
@@ -86,6 +974,30 @@
       "explanation": "Exécution de commande système via subprocess.check_output()"
     },
     {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/distro/distro.py",
+      "line": 75,
+      "snippet": "_UNIXCONFDIR = os.environ.get(\"UNIXCONFDIR\", \"/etc\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/distro/distro.py",
+      "line": 76,
+      "snippet": "_UNIXUSRLIBDIR = os.environ.get(\"UNIXUSRLIBDIR\", \"/usr/lib\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/msgpack/__init__.py",
+      "line": 11,
+      "snippet": "if os.environ.get(\"MSGPACK_PUREPYTHON\"):",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
       "rule": "SC-001",
       "severity": "high",
       "file": "_vendor/packaging/_musllinux.py",
@@ -94,12 +1006,468 @@
       "explanation": "Exécution de commande système via subprocess.run()"
     },
     {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/packaging/direct_url.py",
+      "line": 5,
+      "snippet": "import urllib.parse",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/packaging/licenses/__init__.py",
+      "line": 144,
+      "snippet": "compile(python_expression, \"\", \"eval\")",
+      "explanation": "Exécution dynamique ou décodage suspect via compile()"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/packaging/pylock.py",
+      "line": 17,
+      "snippet": "from urllib.parse import urlparse",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
       "rule": "SC-001",
       "severity": "high",
       "file": "_vendor/packaging/tags.py",
       "line": 608,
       "snippet": "version_str = subprocess.run(",
       "explanation": "Exécution de commande système via subprocess.run()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pkg_resources/__init__.py",
+      "line": 2751,
+      "snippet": "module = __import__(self.module_name, fromlist=['__name__'], level=0)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pkg_resources/__init__.py",
+      "line": 427,
+      "snippet": "__import__(moduleOrReq)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pkg_resources/__init__.py",
+      "line": 1713,
+      "snippet": "code = compile(source, script_filename, 'exec')",
+      "explanation": "Exécution dynamique ou décodage suspect via compile()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pkg_resources/__init__.py",
+      "line": 1714,
+      "snippet": "exec(code, namespace, namespace)",
+      "explanation": "Exécution dynamique ou décodage suspect via exec()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pkg_resources/__init__.py",
+      "line": 1724,
+      "snippet": "script_code = compile(script_text, script_filename, 'exec')",
+      "explanation": "Exécution dynamique ou décodage suspect via compile()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pkg_resources/__init__.py",
+      "line": 1725,
+      "snippet": "exec(script_code, namespace, namespace)",
+      "explanation": "Exécution dynamique ou décodage suspect via exec()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pkg_resources/__init__.py",
+      "line": 2530,
+      "snippet": "__import__(parent)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/pkg_resources/__init__.py",
+      "line": 1532,
+      "snippet": "return os.environ.get('PYTHON_EGG_CACHE') or _user_cache_dir(appname='Python-Eggs')",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/pkg_resources/__init__.py",
+      "line": 1450,
+      "snippet": "if os.name == 'nt' and not path.startswith(os.environ['windir']):",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/__init__.py",
+      "line": 33,
+      "snippet": "if os.getenv(\"ANDROID_DATA\") == \"/data\" and os.getenv(\"ANDROID_ROOT\") == \"/system\":",
+      "explanation": "Lecture d'une variable d'environnement (os.getenv)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/__init__.py",
+      "line": 33,
+      "snippet": "if os.getenv(\"ANDROID_DATA\") == \"/data\" and os.getenv(\"ANDROID_ROOT\") == \"/system\":",
+      "explanation": "Lecture d'une variable d'environnement (os.getenv)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/__init__.py",
+      "line": 34,
+      "snippet": "if os.getenv(\"SHELL\") or os.getenv(\"PREFIX\"):",
+      "explanation": "Lecture d'une variable d'environnement (os.getenv)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/__init__.py",
+      "line": 34,
+      "snippet": "if os.getenv(\"SHELL\") or os.getenv(\"PREFIX\"):",
+      "explanation": "Lecture d'une variable d'environnement (os.getenv)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 16,
+      "snippet": "if path := os.environ.get(\"XDG_DATA_HOME\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 22,
+      "snippet": "if xdg_dirs := os.environ.get(\"XDG_DATA_DIRS\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 35,
+      "snippet": "if path := os.environ.get(\"XDG_CONFIG_HOME\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 41,
+      "snippet": "if xdg_dirs := os.environ.get(\"XDG_CONFIG_DIRS\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 54,
+      "snippet": "if path := os.environ.get(\"XDG_CACHE_HOME\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 61,
+      "snippet": "if path := os.environ.get(\"XDG_STATE_HOME\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 68,
+      "snippet": "if path := os.environ.get(\"XDG_RUNTIME_DIR\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 75,
+      "snippet": "if path := os.environ.get(\"XDG_RUNTIME_DIR\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 82,
+      "snippet": "if path := os.environ.get(\"XDG_DOCUMENTS_DIR\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 89,
+      "snippet": "if path := os.environ.get(\"XDG_DOWNLOAD_DIR\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 96,
+      "snippet": "if path := os.environ.get(\"XDG_PICTURES_DIR\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 103,
+      "snippet": "if path := os.environ.get(\"XDG_VIDEOS_DIR\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 110,
+      "snippet": "if path := os.environ.get(\"XDG_MUSIC_DIR\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 117,
+      "snippet": "if path := os.environ.get(\"XDG_DESKTOP_DIR\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 124,
+      "snippet": "if path := os.environ.get(\"XDG_PROJECTS_DIR\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 131,
+      "snippet": "if path := os.environ.get(\"XDG_PUBLICSHARE_DIR\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 138,
+      "snippet": "if path := os.environ.get(\"XDG_TEMPLATES_DIR\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 145,
+      "snippet": "if path := os.environ.get(\"XDG_DATA_HOME\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 152,
+      "snippet": "if path := os.environ.get(\"XDG_DATA_HOME\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/_xdg.py",
+      "line": 158,
+      "snippet": "if xdg_dirs := os.environ.get(\"XDG_DATA_DIRS\", \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/unix.py",
+      "line": 302,
+      "snippet": "config_home = os.environ.get(\"XDG_CONFIG_HOME\", \"\").strip() or os.path.expanduser(\"~/.config\")  # noqa: PTH111",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/windows.py",
+      "line": 208,
+      "snippet": "result = os.environ.get(env_var_name)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/windows.py",
+      "line": 145,
+      "snippet": "return os.path.normpath(os.environ.get(\"PUBLIC\", str(Path(\"~\").expanduser().parent / \"Public\")))",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/windows.py",
+      "line": 218,
+      "snippet": "return os.path.join(os.path.normpath(os.environ[\"USERPROFILE\"]), \"Documents\")  # noqa: PTH118",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/windows.py",
+      "line": 221,
+      "snippet": "return os.path.join(os.path.normpath(os.environ[\"USERPROFILE\"]), \"Downloads\")  # noqa: PTH118",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/windows.py",
+      "line": 224,
+      "snippet": "return os.path.join(os.path.normpath(os.environ[\"USERPROFILE\"]), \"Pictures\")  # noqa: PTH118",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/windows.py",
+      "line": 227,
+      "snippet": "return os.path.join(os.path.normpath(os.environ[\"USERPROFILE\"]), \"Videos\")  # noqa: PTH118",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/windows.py",
+      "line": 230,
+      "snippet": "return os.path.join(os.path.normpath(os.environ[\"USERPROFILE\"]), \"Music\")  # noqa: PTH118",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/windows.py",
+      "line": 234,
+      "snippet": "os.path.normpath(os.environ[\"APPDATA\"]),",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/windows.py",
+      "line": 243,
+      "snippet": "os.path.normpath(os.environ.get(\"PROGRAMDATA\", os.environ.get(\"ALLUSERSPROFILE\", \"C:\\\\ProgramData\"))),",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/windows.py",
+      "line": 388,
+      "snippet": "if override := os.environ.get(env_var, \"\").strip():",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/platformdirs/windows.py",
+      "line": 243,
+      "snippet": "os.path.normpath(os.environ.get(\"PROGRAMDATA\", os.environ.get(\"ALLUSERSPROFILE\", \"C:\\\\ProgramData\"))),",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pygments/formatters/__init__.py",
+      "line": 38,
+      "snippet": "mod = __import__(module_name, None, None, ['__all__'])",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pygments/formatters/__init__.py",
+      "line": 103,
+      "snippet": "exec(f.read(), custom_namespace)",
+      "explanation": "Exécution dynamique ou décodage suspect via exec()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pygments/lexers/__init__.py",
+      "line": 45,
+      "snippet": "mod = __import__(module_name, None, None, ['__all__'])",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pygments/lexers/__init__.py",
+      "line": 154,
+      "snippet": "exec(f.read(), custom_namespace)",
+      "explanation": "Exécution dynamique ou décodage suspect via exec()"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "high",
+      "file": "_vendor/pygments/lexers/_mapping.py",
+      "line": 34,
+      "snippet": "'AscLexer': ('pip._vendor.pygments.lexers.asc', 'ASCII armored', ('asc', 'pem'), ('*.asc', '*.pem', 'id_dsa', 'id_ecdsa', 'id_ecdsa_sk', 'id_ed25519', 'id_ed25519_sk', 'id_rsa'), ('application/pgp-key",
+      "explanation": "Référence à un chemin sensible ('id_rsa')"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pygments/sphinxext.py",
+      "line": 161,
+      "snippet": "mod = __import__(module, None, None, [classname])",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pygments/sphinxext.py",
+      "line": 221,
+      "snippet": "mod = __import__(module, None, None, [classname])",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/pygments/styles/__init__.py",
+      "line": 45,
+      "snippet": "mod = __import__(mod, None, None, [cls])",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_vendor/pygments/unistring.py",
+      "line": 139,
+      "snippet": "with open(__file__, 'w', encoding='utf-8') as fp:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
     },
     {
       "rule": "SC-001",
@@ -118,13 +1486,533 @@
       "explanation": "Exécution de commande système via subprocess.check_output()"
     },
     {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/pyproject_hooks/_impl.py",
+      "line": 79,
+      "snippet": "env = os.environ.copy()",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/pyproject_hooks/_impl.py",
+      "line": 95,
+      "snippet": "env = os.environ.copy()",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_vendor/pyproject_hooks/_impl.py",
+      "line": 29,
+      "snippet": "with open(path, \"w\", encoding=\"utf-8\") as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/pyproject_hooks/_in_process/_in_process.py",
+      "line": 61,
+      "snippet": "ep = os.environ[\"_PYPROJECT_HOOKS_BUILD_BACKEND\"]",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/pyproject_hooks/_in_process/_in_process.py",
+      "line": 60,
+      "snippet": "backend_path = os.environ.get(\"_PYPROJECT_HOOKS_BACKEND_PATH\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_vendor/pyproject_hooks/_in_process/_in_process.py",
+      "line": 32,
+      "snippet": "with open(path, \"w\", encoding=\"utf-8\") as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_vendor/pyproject_hooks/_in_process/_in_process.py",
+      "line": 235,
+      "snippet": "with open(os.path.join(metadata_directory, WHEEL_BUILT_MARKER), \"wb\"):",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/requests/_types.py",
+      "line": 51,
+      "snippet": "from http.cookiejar import CookieJar",
+      "explanation": "Import du module réseau 'http.cookiejar'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/requests/adapters.py",
+      "line": 12,
+      "snippet": "import socket  # noqa: F401  # type: ignore[reportUnusedImport]",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/requests/auth.py",
+      "line": 25,
+      "snippet": "from http.cookiejar import CookieJar",
+      "explanation": "Import du module réseau 'http.cookiejar'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/requests/compat.py",
+      "line": 64,
+      "snippet": "from http import cookiejar as cookielib",
+      "explanation": "Import du module réseau 'http'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/requests/compat.py",
+      "line": 65,
+      "snippet": "from http.cookies import Morsel",
+      "explanation": "Import du module réseau 'http.cookies'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/requests/compat.py",
+      "line": 71,
+      "snippet": "from urllib.parse import (",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/requests/compat.py",
+      "line": 83,
+      "snippet": "from urllib.request import (",
+      "explanation": "Import du module réseau 'urllib.request'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/requests/cookies.py",
+      "line": 16,
+      "snippet": "from http.cookiejar import Cookie, CookieJar, CookiePolicy",
+      "explanation": "Import du module réseau 'http.cookiejar'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/requests/models.py",
+      "line": 86,
+      "snippet": "from http.cookiejar import CookieJar",
+      "explanation": "Import du module réseau 'http.cookiejar'"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/requests/packages.py",
+      "line": 10,
+      "snippet": "locals()[package] = __import__(vendored_package)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/requests/sessions.py",
+      "line": 62,
+      "snippet": "from http.cookiejar import CookieJar",
+      "explanation": "Import du module réseau 'http.cookiejar'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/requests/sessions.py",
+      "line": 857,
+      "snippet": "os.environ.get(\"REQUESTS_CA_BUNDLE\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/requests/sessions.py",
+      "line": 858,
+      "snippet": "or os.environ.get(\"CURL_CA_BUNDLE\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/requests/utils.py",
+      "line": 16,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/requests/utils.py",
+      "line": 72,
+      "snippet": "from http.cookiejar import CookieJar",
+      "explanation": "Import du module réseau 'http.cookiejar'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/requests/utils.py",
+      "line": 239,
+      "snippet": "netrc_file = os.environ.get(\"NETRC\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/requests/utils.py",
+      "line": 799,
+      "snippet": "os.environ[env_name] = value",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/requests/utils.py",
+      "line": 798,
+      "snippet": "old_value = os.environ.get(env_name)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/requests/utils.py",
+      "line": 805,
+      "snippet": "del os.environ[env_name]",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/requests/utils.py",
+      "line": 807,
+      "snippet": "os.environ[env_name] = old_value",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/requests/utils.py",
+      "line": 820,
+      "snippet": "return os.environ.get(key) or os.environ.get(key.upper())",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/requests/utils.py",
+      "line": 820,
+      "snippet": "return os.environ.get(key) or os.environ.get(key.upper())",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
       "rule": "SC-001",
       "severity": "high",
       "file": "_vendor/rich/ansi.py",
       "line": 229,
       "snippet": "pty.spawn(sys.argv[1:], read)",
       "explanation": "Exécution de commande système via pty.spawn()"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/rich/console.py",
+      "line": 623,
+      "snippet": "_environ: Mapping[str, str] = os.environ",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/rich/console.py",
+      "line": 521,
+      "snippet": "or os.getenv(\"DATABRICKS_RUNTIME_VERSION\")",
+      "explanation": "Lecture d'une variable d'environnement (os.getenv)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_vendor/rich/console.py",
+      "line": 2216,
+      "snippet": "with open(path, \"w\", encoding=\"utf-8\") as write_file:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_vendor/rich/console.py",
+      "line": 2322,
+      "snippet": "with open(path, \"w\", encoding=\"utf-8\") as write_file:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "_vendor/rich/console.py",
+      "line": 2611,
+      "snippet": "with open(path, \"w\", encoding=\"utf-8\") as write_file:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/rich/diagnose.py",
+      "line": 32,
+      "snippet": "env = {name: os.getenv(name) for name in env_names}",
+      "explanation": "Lecture d'une variable d'environnement (os.getenv)"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "_vendor/rich/pager.py",
+      "line": 21,
+      "snippet": "return __import__(\"pydoc\").pager(content)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/truststore/_api.py",
+      "line": 4,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/_request_methods.py",
+      "line": 5,
+      "snippet": "from urllib.parse import urlencode",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/connection.py",
+      "line": 4,
+      "snippet": "import http.client",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/connection.py",
+      "line": 8,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/connection.py",
+      "line": 13,
+      "snippet": "from http.client import HTTPConnection as _HTTPConnection",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/connection.py",
+      "line": 14,
+      "snippet": "from http.client import HTTPException as HTTPException  # noqa: F401",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/connection.py",
+      "line": 15,
+      "snippet": "from http.client import ResponseNotReady",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/connection.py",
+      "line": 16,
+      "snippet": "from socket import timeout as SocketTimeout",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/connectionpool.py",
+      "line": 10,
+      "snippet": "from socket import timeout as SocketTimeout",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/contrib/emscripten/connection.py",
+      "line": 7,
+      "snippet": "from http.client import HTTPException as HTTPException  # noqa: F401",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/contrib/emscripten/connection.py",
+      "line": 8,
+      "snippet": "from http.client import ResponseNotReady",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/contrib/emscripten/response.py",
+      "line": 8,
+      "snippet": "from http.client import HTTPException as HTTPException",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/contrib/pyopenssl.py",
+      "line": 58,
+      "snippet": "from socket import socket as socket_cls",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/contrib/socks.py",
+      "line": 61,
+      "snippet": "from socket import timeout as SocketTimeout",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/exceptions.py",
+      "line": 3,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/exceptions.py",
+      "line": 7,
+      "snippet": "from http.client import IncompleteRead as httplib_IncompleteRead",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/poolmanager.py",
+      "line": 8,
+      "snippet": "from urllib.parse import urljoin",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/response.py",
+      "line": 7,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/response.py",
+      "line": 13,
+      "snippet": "from http.client import HTTPMessage as _HttplibHTTPMessage",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/response.py",
+      "line": 14,
+      "snippet": "from http.client import HTTPResponse as _HttplibHTTPResponse",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/response.py",
+      "line": 15,
+      "snippet": "from socket import timeout as SocketTimeout",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/util/connection.py",
+      "line": 3,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/util/response.py",
+      "line": 3,
+      "snippet": "import http.client as httplib",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/util/ssl_.py",
+      "line": 6,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/urllib3/util/ssl_.py",
+      "line": 317,
+      "snippet": "if \"SSLKEYLOGFILE\" in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "_vendor/urllib3/util/ssl_.py",
+      "line": 318,
+      "snippet": "sslkeylogfile = os.path.expandvars(os.environ.get(\"SSLKEYLOGFILE\"))",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/util/ssltransport.py",
+      "line": 4,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/util/timeout.py",
+      "line": 6,
+      "snippet": "from socket import getdefaulttimeout",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "_vendor/urllib3/util/wait.py",
+      "line": 4,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
     }
   ],
-  "timestamp": "2026-12-17T16:49:45.187766+00:00"
+  "timestamp": "2026-12-17T16:54:37.445080+00:00"
 }

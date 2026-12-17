@@ -4,6 +4,23 @@
   "sha256": "d5a6a59aaab90ba452c2dc9b852cec3a383541cef7c9ff56185a6b415eab125e",
   "score": 0,
   "verdict": "LOW",
-  "findings": [],
-  "timestamp": "2026-12-17T16:18:15.061173+00:00"
+  "findings": [
+    {
+      "rule": "SC-002",
+      "severity": "high",
+      "file": "reqeusts-1.0.0/setup.py",
+      "line": 20,
+      "snippet": "cmdclass={\"install\": PostInstall},",
+      "explanation": "cmdclass redéfinit une commande d'installation : du code arbitraire peut s'exécuter lors de pip install"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "reqeusts-1.0.0/setup.py",
+      "line": 11,
+      "snippet": "with open(proof, \"w\") as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    }
+  ],
+  "timestamp": "2026-12-17T16:52:57.997205+00:00"
 }

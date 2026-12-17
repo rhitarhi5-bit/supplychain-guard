@@ -100,11 +100,139 @@ def rule_sc001(tree, ctx):
     return out
 
 
+# SC-002 : override des commandes d'installation (setup.py uniquement)
+def rule_sc002(tree, ctx):
+    out = []
+    if ctx.relpath.rsplit("/", 1)[-1] != "setup.py":
+        return out
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            for kw in node.keywords:
+                if kw.arg == "cmdclass":
+                    out.append(ctx.finding(
+                        "SC-002", "high", kw,
+                        "cmdclass redéfinit une commande d'installation : "
+                        "du code arbitraire peut s'exécuter lors de pip install",
+                    ))
+    return out
+
+
+# SC-003 : modules réseau
+NETWORK_MODULES = {
+    "socket", "urllib", "http", "requests", "httpx", "aiohttp",
+    "ftplib", "smtplib", "telnetlib", "paramiko",
+}
+
+
+def rule_sc003(tree, ctx):
+    out = []
+    is_setup = ctx.relpath.rsplit("/", 1)[-1] == "setup.py"
+    # Contexte : le réseau dans setup.py est bien plus suspect que dans le code applicatif
+    severity = "high" if is_setup else "medium"
+    for node in ast.walk(tree):
+        modules = []
+        if isinstance(node, ast.Import):
+            modules = [a.name for a in node.names]
+        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+            modules = [node.module]
+        for m in modules:
+            if m.split(".")[0] in NETWORK_MODULES:
+                out.append(ctx.finding(
+                    "SC-003", severity, node,
+                    f"Import du module réseau '{m}'"
+                    + (" dans setup.py" if is_setup else ""),
+                ))
+    return out
+
+
+# SC-004 : obfuscation et exécution dynamique
+OBFUSCATION_CALLS = {
+    "exec", "eval", "compile", "__import__",
+    "base64.b64decode", "base64.b32decode", "base64.b16decode",
+    "base64.b85decode", "base64.a85decode",
+    "marshal.loads", "zlib.decompress", "codecs.decode",
+}
+
+
+def rule_sc004(tree, ctx):
+    out = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            name = ctx.resolve(node.func)
+            if name in OBFUSCATION_CALLS:
+                out.append(ctx.finding(
+                    "SC-004", "high", node,
+                    f"Exécution dynamique ou décodage suspect via {name}()",
+                ))
+    return out
+
+
+# SC-005 : chemins et secrets sensibles
+SENSITIVE_MARKERS = (
+    ".ssh", ".aws", "/etc/passwd", "/etc/shadow",
+    ".pypirc", ".npmrc", ".git-credentials", "id_rsa",
+)
+
+
+def rule_sc005(tree, ctx):
+    out = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            hit = next((m for m in SENSITIVE_MARKERS if m in node.value), None)
+            if hit:
+                out.append(ctx.finding(
+                    "SC-005", "high", node,
+                    f"Référence à un chemin sensible ('{hit}')",
+                ))
+        elif isinstance(node, (ast.Attribute, ast.Name)):
+            if ctx.resolve(node) == "os.environ":
+                out.append(ctx.finding(
+                    "SC-005", "medium", node,
+                    "Lecture des variables d'environnement (secrets potentiels)",
+                ))
+        elif isinstance(node, ast.Call) and ctx.resolve(node.func) == "os.getenv":
+            out.append(ctx.finding(
+                "SC-005", "medium", node,
+                "Lecture d'une variable d'environnement (os.getenv)",
+            ))
+    return out
+
+
+# SC-007 : écriture de fichier hors du dossier du paquet
+def rule_sc007(tree, ctx):
+    out = []
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.Call) and ctx.resolve(node.func) == "open"):
+            continue
+        if not node.args:
+            continue
+        mode = None
+        if (len(node.args) >= 2 and isinstance(node.args[1], ast.Constant)
+                and isinstance(node.args[1].value, str)):
+            mode = node.args[1].value
+        for kw in node.keywords:
+            if (kw.arg == "mode" and isinstance(kw.value, ast.Constant)
+                    and isinstance(kw.value.value, str)):
+                mode = kw.value.value
+        if not mode or not any(c in mode for c in "wax"):
+            continue
+        target = node.args[0]
+        if isinstance(target, ast.Constant) and isinstance(target.value, str):
+            v = target.value
+            if not (v.startswith(("/", "~")) or ":" in v[:3] or ".." in v):
+                continue  # écriture relative simple : on ignore
+        out.append(ctx.finding(
+            "SC-007", "medium", node,
+            "Écriture d'un fichier dont le chemin est absolu, calculé ou "
+            "hors du paquet",
+        ))
+    return out
+
+
 # Pour ajouter une règle : écrire rule_scXXX(tree, ctx) et l'ajouter ici.
-RULES = [rule_sc001]
-
-
-# ---------------------------------------------------------------- MOTEUR
+RULES = [
+    rule_sc001, rule_sc002, rule_sc003, rule_sc004, rule_sc005, rule_sc007,
+]
 
 def iter_python_files(root: Path):
     for p in sorted(root.rglob("*.py")):
