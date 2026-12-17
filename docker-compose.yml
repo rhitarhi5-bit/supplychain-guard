@@ -1,0 +1,24 @@
+
+services:
+  registry:
+    image: pypiserver/pypiserver:latest
+    container_name: supplyguard-registry
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./packages:/data/packages
+    command: run -p 8080 -a . -P . /data/packages
+
+  app:
+    image: python:3.12-slim
+    container_name: supplyguard-app
+    working_dir: /app
+    volumes:
+      - ./app:/app
+    ports:
+      - "8501:8501"
+    command: >
+      sh -c "pip install -r requirements.txt &&
+      streamlit run main.py --server.address=0.0.0.0"
+    depends_on:
+      - registry
