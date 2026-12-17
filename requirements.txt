@@ -1,0 +1,5 @@
+﻿pyyaml
+rapidfuzz
+pytest
+pip-audit
+packaging

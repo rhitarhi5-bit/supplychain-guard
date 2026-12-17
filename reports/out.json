@@ -1,0 +1,9 @@
+{
+  "package": "reqeusts",
+  "version": "1.0.0",
+  "sha256": "d5a6a59aaab90ba452c2dc9b852cec3a383541cef7c9ff56185a6b415eab125e",
+  "score": 0,
+  "verdict": "LOW",
+  "findings": [],
+  "timestamp": "2026-12-17T16:18:15.061173+00:00"
+}
