@@ -1,0 +1,466 @@
+{
+  "package": "click",
+  "version": "8.5.1",
+  "sha256": "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4",
+  "score": 38,
+  "verdict": "MEDIUM",
+  "findings": [
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 584,
+      "snippet": "c = subprocess.Popen(",
+      "explanation": "Exécution de commande système via subprocess.Popen()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 658,
+      "snippet": "subprocess.call([str(cmd_path), *cmd_params, f.name])",
+      "explanation": "Exécution de commande système via subprocess.call()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 854,
+      "snippet": "c = subprocess.Popen([\"xdg-open\", url])",
+      "explanation": "Exécution de commande système via subprocess.Popen()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 727,
+      "snippet": "c = subprocess.Popen(",
+      "explanation": "Exécution de commande système via subprocess.Popen()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 817,
+      "snippet": "return subprocess.Popen(args, stderr=null).wait()",
+      "explanation": "Exécution de commande système via subprocess.Popen()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 825,
+      "snippet": "return subprocess.call(args)",
+      "explanation": "Exécution de commande système via subprocess.call()"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 844,
+      "snippet": "return subprocess.call(args)",
+      "explanation": "Exécution de commande système via subprocess.call()"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 801,
+      "snippet": "from urllib.parse import unquote",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 561,
+      "snippet": "env = dict(os.environ)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 467,
+      "snippet": "pager_cmd_parts = shlex.split(os.environ.get(\"PAGER\", \"\"))",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 577,
+      "snippet": "less_env = os.environ.get(\"LESS\", \"\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 474,
+      "snippet": "if os.environ.get(\"TERM\") in (\"dumb\", \"emacs\"):",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 698,
+      "snippet": "rv = os.environ.get(key)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 720,
+      "snippet": "environ = os.environ.copy()",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/_termui_impl.py",
+      "line": 815,
+      "snippet": "null = open(\"/dev/null\", \"w\")",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/core.py",
+      "line": 1641,
+      "snippet": "instruction = os.environ.get(complete_var)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/core.py",
+      "line": 2731,
+      "snippet": "rv = os.environ.get(self.envvar)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/core.py",
+      "line": 3572,
+      "snippet": "rv = os.environ.get(envvar)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/core.py",
+      "line": 2737,
+      "snippet": "rv = os.environ.get(envvar)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "high",
+      "file": "click-8.5.1/src/click/shell_completion.py",
+      "line": 404,
+      "snippet": "output = subprocess.run(",
+      "explanation": "Exécution de commande système via subprocess.run()"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/shell_completion.py",
+      "line": 487,
+      "snippet": "incomplete = os.environ[\"COMP_CWORD\"]",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/shell_completion.py",
+      "line": 432,
+      "snippet": "cwords = split_arg_string(os.environ[\"COMP_WORDS\"])",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/shell_completion.py",
+      "line": 433,
+      "snippet": "cword = int(os.environ[\"COMP_CWORD\"])",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/shell_completion.py",
+      "line": 454,
+      "snippet": "cwords = split_arg_string(os.environ[\"COMP_WORDS\"])",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/shell_completion.py",
+      "line": 455,
+      "snippet": "cword = int(os.environ[\"COMP_CWORD\"])",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/shell_completion.py",
+      "line": 486,
+      "snippet": "cwords = split_arg_string(os.environ[\"COMP_WORDS\"])",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/shell_completion.py",
+      "line": 526,
+      "snippet": "cwords = split_arg_string(os.environ[\"COMP_WORDS\"])",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/shell_completion.py",
+      "line": 527,
+      "snippet": "cword = int(os.environ[\"COMP_CWORD\"])",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/testing.py",
+      "line": 566,
+      "snippet": "old_env[key] = os.environ.get(key)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/testing.py",
+      "line": 573,
+      "snippet": "os.environ[key] = value",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/testing.py",
+      "line": 583,
+      "snippet": "os.environ[key] = value",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/testing.py",
+      "line": 569,
+      "snippet": "del os.environ[key]",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/testing.py",
+      "line": 579,
+      "snippet": "del os.environ[key]",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/utils.py",
+      "line": 505,
+      "snippet": "folder = os.environ.get(key)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "click-8.5.1/src/click/utils.py",
+      "line": 516,
+      "snippet": "os.environ.get(\"XDG_CONFIG_HOME\", os.path.expanduser(\"~/.config\")),",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_basic.py",
+      "line": 475,
+      "snippet": "with open(os.path.join(o, \"foo.txt\"), \"wb\") as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_defaults.py",
+      "line": 359,
+      "snippet": "os.environ[\"APP_DEBUG\"] = \"1\" if value else \"0\"",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_defaults.py",
+      "line": 371,
+      "snippet": "click.echo(f\"APP_DEBUG={os.environ.get('APP_DEBUG', '')}\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_imports.py",
+      "line": 70,
+      "snippet": "c = subprocess.Popen(",
+      "explanation": "Exécution de commande système via subprocess.Popen() (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_options.py",
+      "line": 709,
+      "snippet": "default=lambda: os.environ.get(\"USER\", \"\"),",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_options.py",
+      "line": 727,
+      "snippet": "default=lambda: os.environ.get(\"USER\", \"\"),",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_shell_completion.py",
+      "line": 580,
+      "snippet": "with open(config_file, \"w\") as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_testing.py",
+      "line": 347,
+      "snippet": "env_orig = dict(os.environ)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_testing.py",
+      "line": 355,
+      "snippet": "assert os.environ == env_orig",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_testing.py",
+      "line": 343,
+      "snippet": "click.echo(f\"ENV={os.environ['TEST_CLICK_ENV']}\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_testing.py",
+      "line": 664,
+      "snippet": "stale_stdout = open(1, \"w\", closefd=False)  # noqa: SIM115",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_testing.py",
+      "line": 695,
+      "snippet": "stale_stderr = open(2, \"w\", closefd=False)  # noqa: SIM115",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_testing.py",
+      "line": 470,
+      "snippet": "with open(path, \"w\") as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_testing.py",
+      "line": 506,
+      "snippet": "with open(target, \"w\") as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-001",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_types/test_Path.py",
+      "line": 28,
+      "snippet": "result = subprocess.run(",
+      "explanation": "Exécution de commande système via subprocess.run() (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_types/test_Path.py",
+      "line": 79,
+      "snippet": "f = open(os.path.join(tempdir, \"\\udcff\"), \"w\")",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_types/test_Path.py",
+      "line": 150,
+      "snippet": "f = open(os.path.join(tempdir, \"\\udcff\"), \"w\")",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_types/test_Path.py",
+      "line": 40,
+      "snippet": "open(target, \"w\").close()",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_utils/test_echo_via_pager.py",
+      "line": 156,
+      "snippet": "monkeypatch.setitem(os.environ, \"PAGER\", pager_cmd)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_utils/test_echo_via_pager.py",
+      "line": 203,
+      "snippet": "monkeypatch.setitem(os.environ, \"PAGER\", \"cat\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_utils/test_echo_via_pager.py",
+      "line": 238,
+      "snippet": "monkeypatch.setitem(os.environ, \"PAGER\", \"cat\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "click-8.5.1/tests/test_utils/test_open_file.py",
+      "line": 110,
+      "snippet": "with open(probe, \"w\"):",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    }
+  ],
+  "timestamp": "2026-12-18T00:06:37.397471+00:00"
+}

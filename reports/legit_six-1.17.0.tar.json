@@ -1,0 +1,34 @@
+{
+  "package": "six",
+  "version": "1.17.0",
+  "sha256": "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81",
+  "score": 17,
+  "verdict": "LOW",
+  "findings": [
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "six-1.17.0/six.py",
+      "line": 87,
+      "snippet": "__import__(name)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "six-1.17.0/six.py",
+      "line": 740,
+      "snippet": "exec(\"\"\"exec _code_ in _globs_, _locs_\"\"\")",
+      "explanation": "Exécution dynamique ou décodage suspect via exec()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "low",
+      "file": "six-1.17.0/test_six.py",
+      "line": 132,
+      "snippet": "__import__(\"six.moves.\" + item_name)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__() (fichier de test/doc : peu exécuté à l'installation)"
+    }
+  ],
+  "timestamp": "2026-12-18T00:06:39.856431+00:00"
+}

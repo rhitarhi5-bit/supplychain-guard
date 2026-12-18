@@ -3,7 +3,7 @@
 - **Verdict : HIGH** (score 76/100)
 - **Recommandation** : REJETER : ne pas installer ce paquet.
 - SHA-256 : `d5a6a59aaab90ba452c2dc9b852cec3a383541cef7c9ff56185a6b415eab125e`
-- Date : 2026-12-17T22:21:45.324942+00:00
+- Date : 2026-12-18T00:16:24.906790+00:00
 - Nombre de findings : 4
 
 ## Éléments suspects

@@ -1,0 +1,682 @@
+{
+  "package": "urllib3",
+  "version": "2.8.1",
+  "sha256": "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95",
+  "score": 20,
+  "verdict": "LOW",
+  "findings": [
+    {
+      "rule": "SC-001",
+      "severity": "low",
+      "file": "urllib3-2.8.1/docs/conf.py",
+      "line": 22,
+      "snippet": "subprocess.run(",
+      "explanation": "Exécution de commande système via subprocess.run() (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "urllib3-2.8.1/docs/conf.py",
+      "line": 15,
+      "snippet": "if \"READTHEDOCS\" in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "urllib3-2.8.1/docs/conf.py",
+      "line": 79,
+      "snippet": "html_baseurl = os.environ.get(\"READTHEDOCS_CANONICAL_URL\", \"/\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/dummyserver/asgi_proxy.py",
+      "line": 6,
+      "snippet": "import httpx",
+      "explanation": "Import du module réseau 'httpx'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/dummyserver/hypercornserver.py",
+      "line": 6,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/dummyserver/socketserver.py",
+      "line": 11,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/dummyserver/testcase.py",
+      "line": 4,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/_request_methods.py",
+      "line": 5,
+      "snippet": "from urllib.parse import urlencode",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/connection.py",
+      "line": 4,
+      "snippet": "import http.client",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/connection.py",
+      "line": 8,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/connection.py",
+      "line": 13,
+      "snippet": "from http.client import HTTPConnection as _HTTPConnection",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/connection.py",
+      "line": 14,
+      "snippet": "from http.client import HTTPException as HTTPException  # noqa: F401",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/connection.py",
+      "line": 15,
+      "snippet": "from http.client import ResponseNotReady",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/connection.py",
+      "line": 16,
+      "snippet": "from socket import timeout as SocketTimeout",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/connectionpool.py",
+      "line": 10,
+      "snippet": "from socket import timeout as SocketTimeout",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/contrib/emscripten/connection.py",
+      "line": 7,
+      "snippet": "from http.client import HTTPException as HTTPException  # noqa: F401",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/contrib/emscripten/connection.py",
+      "line": 8,
+      "snippet": "from http.client import ResponseNotReady",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/contrib/emscripten/response.py",
+      "line": 8,
+      "snippet": "from http.client import HTTPException as HTTPException",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/contrib/pyopenssl.py",
+      "line": 59,
+      "snippet": "from socket import socket as socket_cls",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/contrib/socks.py",
+      "line": 61,
+      "snippet": "from socket import timeout as SocketTimeout",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/exceptions.py",
+      "line": 3,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/exceptions.py",
+      "line": 7,
+      "snippet": "from http.client import IncompleteRead as httplib_IncompleteRead",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/poolmanager.py",
+      "line": 8,
+      "snippet": "from urllib.parse import urljoin",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/response.py",
+      "line": 8,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/response.py",
+      "line": 14,
+      "snippet": "from http.client import HTTPMessage as _HttplibHTTPMessage",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/response.py",
+      "line": 15,
+      "snippet": "from http.client import HTTPResponse as _HttplibHTTPResponse",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/response.py",
+      "line": 16,
+      "snippet": "from socket import timeout as SocketTimeout",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/util/connection.py",
+      "line": 3,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/util/response.py",
+      "line": 3,
+      "snippet": "import http.client as httplib",
+      "explanation": "Import du module réseau 'http.client'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/util/ssl_.py",
+      "line": 6,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/util/ssl_.py",
+      "line": 321,
+      "snippet": "if \"SSLKEYLOGFILE\" in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/util/ssl_.py",
+      "line": 322,
+      "snippet": "sslkeylogfile = os.path.expandvars(os.environ.get(\"SSLKEYLOGFILE\"))",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/util/ssltransport.py",
+      "line": 4,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/util/timeout.py",
+      "line": 6,
+      "snippet": "from socket import getdefaulttimeout",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/util/url.py",
+      "line": 6,
+      "snippet": "from urllib.parse import unquote as _unquote",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "urllib3-2.8.1/src/urllib3/util/wait.py",
+      "line": 4,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/__init__.py",
+      "line": 8,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/__init__.py",
+      "line": 76,
+      "snippet": "if os.environ.get(\"CI\") or os.environ.get(\"GITHUB_ACTIONS\") == \"true\":",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/__init__.py",
+      "line": 76,
+      "snippet": "if os.environ.get(\"CI\") or os.environ.get(\"GITHUB_ACTIONS\") == \"true\":",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/conftest.py",
+      "line": 4,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/emscripten/conftest.py",
+      "line": 169,
+      "snippet": "with open(f\"{_get_coverage_filename('.coverage.emscripten.')}\", \"wb\") as outfile:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/emscripten/conftest.py",
+      "line": 247,
+      "snippet": "with open(",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/emscripten/test_emscripten.py",
+      "line": 142,
+      "snippet": "import http.client",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/emscripten/test_emscripten.py",
+      "line": 163,
+      "snippet": "import http.client",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/emscripten/test_emscripten.py",
+      "line": 184,
+      "snippet": "import http.client",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/emscripten/test_emscripten.py",
+      "line": 686,
+      "snippet": "import requests",
+      "explanation": "Import du module réseau 'requests' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/emscripten/test_emscripten.py",
+      "line": 709,
+      "snippet": "from http.client import ResponseNotReady",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/emscripten/test_emscripten.py",
+      "line": 1193,
+      "snippet": "import http.client",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/emscripten/test_emscripten.py",
+      "line": 1220,
+      "snippet": "import http.client",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/emscripten/test_emscripten.py",
+      "line": 1244,
+      "snippet": "from http.client import HTTPException",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/test_socks.py",
+      "line": 3,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/test_socks.py",
+      "line": 6,
+      "snippet": "from socket import getaddrinfo as real_getaddrinfo",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/contrib/test_socks.py",
+      "line": 7,
+      "snippet": "from socket import timeout as SocketTimeout",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/port_helpers.py",
+      "line": 6,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_compatibility.py",
+      "line": 3,
+      "snippet": "import http.cookiejar",
+      "explanation": "Import du module réseau 'http.cookiejar' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_compatibility.py",
+      "line": 4,
+      "snippet": "import urllib",
+      "explanation": "Import du module réseau 'urllib' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_connection.py",
+      "line": 4,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_connection.py",
+      "line": 6,
+      "snippet": "from http.client import HTTPMessage, ResponseNotReady",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_connectionpool.py",
+      "line": 3,
+      "snippet": "import http.client as httplib",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_connectionpool.py",
+      "line": 7,
+      "snippet": "from http.client import HTTPException",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_connectionpool.py",
+      "line": 9,
+      "snippet": "from socket import error as SocketError",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_exceptions.py",
+      "line": 5,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_http2_connection.py",
+      "line": 3,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_poolmanager.py",
+      "line": 4,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_response.py",
+      "line": 5,
+      "snippet": "import http.client as httplib",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_response.py",
+      "line": 6,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_response.py",
+      "line": 12,
+      "snippet": "from http.client import IncompleteRead as httplib_IncompleteRead",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_response.py",
+      "line": 193,
+      "snippet": "ZLIB_PAYLOAD = b64decode(",
+      "explanation": "Exécution dynamique ou décodage suspect via base64.b64decode() (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_response.py",
+      "line": 1638,
+      "snippet": "uncompressed_data = zlib.decompress(ZLIB_PAYLOAD)",
+      "explanation": "Exécution dynamique ou décodage suspect via zlib.decompress() (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_ssltransport.py",
+      "line": 5,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_util.py",
+      "line": 5,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_util.py",
+      "line": 13,
+      "snippet": "from urllib.parse import urlparse",
+      "explanation": "Import du module réseau 'urllib.parse' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_util.py",
+      "line": 1141,
+      "snippet": "from http import client",
+      "explanation": "Import du module réseau 'http' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/test_wait.py",
+      "line": 7,
+      "snippet": "from socket import socket, socketpair",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/tz_stub.py",
+      "line": 39,
+      "snippet": "os.environ[\"TZ\"] = tzname",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/tz_stub.py",
+      "line": 42,
+      "snippet": "os.environ[\"TZ\"] = old_tzname",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/with_dummyserver/test_chunked_transfer.py",
+      "line": 4,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/with_dummyserver/test_connection.py",
+      "line": 6,
+      "snippet": "from http.client import ResponseNotReady",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/with_dummyserver/test_connectionpool.py",
+      "line": 6,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/with_dummyserver/test_connectionpool.py",
+      "line": 13,
+      "snippet": "from urllib.parse import urlencode",
+      "explanation": "Import du module réseau 'urllib.parse' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/with_dummyserver/test_proxy_poolmanager.py",
+      "line": 10,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/with_dummyserver/test_socketlevel.py",
+      "line": 7,
+      "snippet": "import http.client",
+      "explanation": "Import du module réseau 'http.client' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/with_dummyserver/test_socketlevel.py",
+      "line": 13,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "urllib3-2.8.1/test/with_dummyserver/test_socketlevel.py",
+      "line": 25,
+      "snippet": "from urllib.parse import urlparse",
+      "explanation": "Import du module réseau 'urllib.parse' (fichier de test/doc : peu exécuté à l'installation)"
+    }
+  ],
+  "timestamp": "2026-12-18T00:06:41.386826+00:00"
+}

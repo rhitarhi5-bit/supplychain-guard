@@ -1,0 +1,538 @@
+{
+  "package": "requests",
+  "version": "2.34.2",
+  "sha256": "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed",
+  "score": 24,
+  "verdict": "LOW",
+  "findings": [
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/_types.py",
+      "line": 51,
+      "snippet": "from http.cookiejar import CookieJar",
+      "explanation": "Import du module réseau 'http.cookiejar'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/adapters.py",
+      "line": 12,
+      "snippet": "import socket  # noqa: F401  # type: ignore[reportUnusedImport]",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/auth.py",
+      "line": 25,
+      "snippet": "from http.cookiejar import CookieJar",
+      "explanation": "Import du module réseau 'http.cookiejar'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/compat.py",
+      "line": 81,
+      "snippet": "from http import cookiejar as cookielib",
+      "explanation": "Import du module réseau 'http'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/compat.py",
+      "line": 82,
+      "snippet": "from http.cookies import Morsel",
+      "explanation": "Import du module réseau 'http.cookies'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/compat.py",
+      "line": 88,
+      "snippet": "from urllib.parse import (",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/compat.py",
+      "line": 100,
+      "snippet": "from urllib.request import (",
+      "explanation": "Import du module réseau 'urllib.request'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/cookies.py",
+      "line": 16,
+      "snippet": "from http.cookiejar import Cookie, CookieJar, CookiePolicy",
+      "explanation": "Import du module réseau 'http.cookiejar'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/models.py",
+      "line": 86,
+      "snippet": "from http.cookiejar import CookieJar",
+      "explanation": "Import du module réseau 'http.cookiejar'"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "requests-2.34.2/src/requests/packages.py",
+      "line": 9,
+      "snippet": "locals()[package] = __import__(package)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/sessions.py",
+      "line": 62,
+      "snippet": "from http.cookiejar import CookieJar",
+      "explanation": "Import du module réseau 'http.cookiejar'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/sessions.py",
+      "line": 857,
+      "snippet": "os.environ.get(\"REQUESTS_CA_BUNDLE\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/sessions.py",
+      "line": 858,
+      "snippet": "or os.environ.get(\"CURL_CA_BUNDLE\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/utils.py",
+      "line": 16,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket'"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/utils.py",
+      "line": 72,
+      "snippet": "from http.cookiejar import CookieJar",
+      "explanation": "Import du module réseau 'http.cookiejar'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/utils.py",
+      "line": 239,
+      "snippet": "netrc_file = os.environ.get(\"NETRC\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/utils.py",
+      "line": 799,
+      "snippet": "os.environ[env_name] = value",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/utils.py",
+      "line": 798,
+      "snippet": "old_value = os.environ.get(env_name)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/utils.py",
+      "line": 805,
+      "snippet": "del os.environ[env_name]",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/utils.py",
+      "line": 807,
+      "snippet": "os.environ[env_name] = old_value",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/utils.py",
+      "line": 820,
+      "snippet": "return os.environ.get(key) or os.environ.get(key.upper())",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "requests-2.34.2/src/requests/utils.py",
+      "line": 820,
+      "snippet": "return os.environ.get(key) or os.environ.get(key.upper())",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/conftest.py",
+      "line": 12,
+      "snippet": "from requests.compat import urljoin",
+      "explanation": "Import du module réseau 'requests.compat' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/conftest.py",
+      "line": 2,
+      "snippet": "from http.server import HTTPServer, SimpleHTTPRequestHandler",
+      "explanation": "Import du module réseau 'http.server' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_adapters.py",
+      "line": 1,
+      "snippet": "import requests.adapters",
+      "explanation": "Import du module réseau 'requests.adapters' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_help.py",
+      "line": 3,
+      "snippet": "from requests.help import info",
+      "explanation": "Import du module réseau 'requests.help' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_hooks.py",
+      "line": 3,
+      "snippet": "from requests import hooks",
+      "explanation": "Import du module réseau 'requests' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_lowlevel.py",
+      "line": 5,
+      "snippet": "import requests",
+      "explanation": "Import du module réseau 'requests' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_lowlevel.py",
+      "line": 6,
+      "snippet": "from requests.compat import JSONDecodeError",
+      "explanation": "Import du module réseau 'requests.compat' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_packages.py",
+      "line": 1,
+      "snippet": "import requests",
+      "explanation": "Import du module réseau 'requests' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 19,
+      "snippet": "import requests",
+      "explanation": "Import du module réseau 'requests' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 20,
+      "snippet": "from requests.adapters import HTTPAdapter",
+      "explanation": "Import du module réseau 'requests.adapters' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 21,
+      "snippet": "from requests.auth import HTTPDigestAuth, _basic_auth_str",
+      "explanation": "Import du module réseau 'requests.auth' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 22,
+      "snippet": "from requests.compat import (",
+      "explanation": "Import du module réseau 'requests.compat' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 32,
+      "snippet": "from requests.cookies import cookiejar_from_dict, morsel_to_cookie",
+      "explanation": "Import du module réseau 'requests.cookies' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 33,
+      "snippet": "from requests.exceptions import (",
+      "explanation": "Import du module réseau 'requests.exceptions' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 51,
+      "snippet": "from requests.exceptions import SSLError as RequestsSSLError",
+      "explanation": "Import du module réseau 'requests.exceptions' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 52,
+      "snippet": "from requests.hooks import default_hooks",
+      "explanation": "Import du module réseau 'requests.hooks' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 53,
+      "snippet": "from requests.models import PreparedRequest, urlencode",
+      "explanation": "Import du module réseau 'requests.models' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 54,
+      "snippet": "from requests.sessions import SessionRedirectMixin",
+      "explanation": "Import du module réseau 'requests.sessions' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 55,
+      "snippet": "from requests.structures import CaseInsensitiveDict",
+      "explanation": "Import du module réseau 'requests.structures' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 97,
+      "snippet": "from requests.packages.urllib3.poolmanager import PoolManager  # noqa:F401",
+      "explanation": "Import du module réseau 'requests.packages.urllib3.poolmanager' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 736,
+      "snippet": "os.environ[\"NETRC\"] = netrc_file",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 1887,
+      "snippet": "\"file:///etc/passwd\",",
+      "explanation": "Référence à un chemin sensible ('/etc/passwd') (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 735,
+      "snippet": "old_netrc = os.environ.get(\"NETRC\", \"\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_requests.py",
+      "line": 745,
+      "snippet": "os.environ[\"NETRC\"] = old_netrc",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_structures.py",
+      "line": 3,
+      "snippet": "from requests.structures import CaseInsensitiveDict, LookupDict",
+      "explanation": "Import du module réseau 'requests.structures' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_testserver.py",
+      "line": 1,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_testserver.py",
+      "line": 7,
+      "snippet": "import requests",
+      "explanation": "Import du module réseau 'requests' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_utils.py",
+      "line": 12,
+      "snippet": "from requests import compat",
+      "explanation": "Import du module réseau 'requests' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_utils.py",
+      "line": 13,
+      "snippet": "from requests._internal_utils import unicode_is_ascii",
+      "explanation": "Import du module réseau 'requests._internal_utils' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_utils.py",
+      "line": 14,
+      "snippet": "from requests.cookies import RequestsCookieJar",
+      "explanation": "Import du module réseau 'requests.cookies' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_utils.py",
+      "line": 15,
+      "snippet": "from requests.structures import CaseInsensitiveDict",
+      "explanation": "Import du module réseau 'requests.structures' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_utils.py",
+      "line": 16,
+      "snippet": "from requests.utils import (",
+      "explanation": "Import du module réseau 'requests.utils' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_utils.py",
+      "line": 967,
+      "snippet": "environ_copy = copy.deepcopy(os.environ)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_utils.py",
+      "line": 971,
+      "snippet": "assert os.environ == environ_copy",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_utils.py",
+      "line": 969,
+      "snippet": "assert os.environ.get(env_name) == value",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_utils.py",
+      "line": 160,
+      "snippet": "with open(netrc_path, \"w\") as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_utils.py",
+      "line": 168,
+      "snippet": "with open(netrc_path, \"w\") as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-007",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/test_utils.py",
+      "line": 177,
+      "snippet": "with open(netrc_path, \"w\") as f:",
+      "explanation": "Écriture d'un fichier dont le chemin est absolu, calculé ou hors du paquet (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/testserver/server.py",
+      "line": 2,
+      "snippet": "import socket",
+      "explanation": "Import du module réseau 'socket' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/utils.py",
+      "line": 7,
+      "snippet": "save_env = dict(os.environ)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/utils.py",
+      "line": 10,
+      "snippet": "del os.environ[key]",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/utils.py",
+      "line": 12,
+      "snippet": "os.environ[key] = value",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/utils.py",
+      "line": 16,
+      "snippet": "os.environ.clear()",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "requests-2.34.2/tests/utils.py",
+      "line": 17,
+      "snippet": "os.environ.update(save_env)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    }
+  ],
+  "timestamp": "2026-12-18T00:06:39.422230+00:00"
+}

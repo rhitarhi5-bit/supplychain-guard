@@ -5,6 +5,7 @@ import email.parser
 import tomllib  # Python 3.11 minimum : vérifie avec `python --version`
 
 SKIP_DIRS = {".git", "__pycache__", "node_modules", ".venv"}
+LOW_PRIORITY_DIRS = {"tests", "test", "docs", "doc", "examples", "example", "benchmarks"}
 MAX_FILE_BYTES = 2 * 1024 * 1024  # on ignore les fichiers > 2 Mo
 
 
@@ -69,6 +70,18 @@ class Ctx:
         return f"{full}.{rest}" if rest else full
 
     def finding(self, rule, severity, node, explanation):
+        parts = self.relpath.split("/")
+        fname = parts[-1]
+        is_test_file = (
+            fname.startswith("test_")
+            or fname.endswith("_test.py")
+            or fname == "conftest.py"
+        )
+        in_low = is_test_file or any(p in LOW_PRIORITY_DIRS for p in parts[:-1])
+
+        if in_low:
+            severity = "low"
+            explanation += " (fichier de test/doc : peu exécuté à l'installation)"
         return make_finding(
             rule, severity, self.relpath,
             getattr(node, "lineno", 0), self.snippet(node), explanation,

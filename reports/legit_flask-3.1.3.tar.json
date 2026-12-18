@@ -1,0 +1,322 @@
+{
+  "package": "flask",
+  "version": "3.1.3",
+  "sha256": "0ef0e52b8a9cd932855379197dd8f94047b359ca0a78695144304cb45f87c9eb",
+  "score": 35,
+  "verdict": "MEDIUM",
+  "findings": [
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/app.py",
+      "line": 12,
+      "snippet": "from urllib.parse import quote as _url_quote",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/app.py",
+      "line": 627,
+      "snippet": "if \"FLASK_DEBUG\" in os.environ:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/app.py",
+      "line": 611,
+      "snippet": "if os.environ.get(\"FLASK_RUN_FROM_CLI\") == \"true\":",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "flask-3.1.3/src/flask/cli.py",
+      "line": 245,
+      "snippet": "__import__(module_name)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "flask-3.1.3/src/flask/cli.py",
+      "line": 1031,
+      "snippet": "eval(compile(f.read(), startup, \"exec\"), ctx)",
+      "explanation": "Exécution dynamique ou décodage suspect via eval()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "flask-3.1.3/src/flask/cli.py",
+      "line": 1031,
+      "snippet": "eval(compile(f.read(), startup, \"exec\"), ctx)",
+      "explanation": "Exécution dynamique ou décodage suspect via compile()"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/cli.py",
+      "line": 481,
+      "snippet": "os.environ[\"FLASK_DEBUG\"] = \"1\" if value else \"0\"",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/cli.py",
+      "line": 675,
+      "snippet": "os.environ[\"FLASK_RUN_FROM_CLI\"] = \"true\"",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/cli.py",
+      "line": 769,
+      "snippet": "os.environ[key] = value",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/cli.py",
+      "line": 1028,
+      "snippet": "startup = os.environ.get(\"PYTHONSTARTUP\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/cli.py",
+      "line": 766,
+      "snippet": "if key in os.environ or value is None:",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "flask-3.1.3/src/flask/config.py",
+      "line": 209,
+      "snippet": "exec(compile(config_file.read(), filename, \"exec\"), d.__dict__)",
+      "explanation": "Exécution dynamique ou décodage suspect via exec()"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "flask-3.1.3/src/flask/config.py",
+      "line": 209,
+      "snippet": "exec(compile(config_file.read(), filename, \"exec\"), d.__dict__)",
+      "explanation": "Exécution dynamique ou décodage suspect via compile()"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/config.py",
+      "line": 154,
+      "snippet": "for key in sorted(os.environ):",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/config.py",
+      "line": 114,
+      "snippet": "rv = os.environ.get(variable_name)",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/config.py",
+      "line": 158,
+      "snippet": "value = os.environ[key]",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "flask-3.1.3/src/flask/helpers.py",
+      "line": 613,
+      "snippet": "__import__(import_name)",
+      "explanation": "Exécution dynamique ou décodage suspect via __import__()"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/helpers.py",
+      "line": 32,
+      "snippet": "val = os.environ.get(\"FLASK_DEBUG\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/helpers.py",
+      "line": 43,
+      "snippet": "val = os.environ.get(\"FLASK_SKIP_DOTENV\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels)"
+    },
+    {
+      "rule": "SC-004",
+      "severity": "high",
+      "file": "flask-3.1.3/src/flask/json/tag.py",
+      "line": 170,
+      "snippet": "return b64decode(value)",
+      "explanation": "Exécution dynamique ou décodage suspect via base64.b64decode()"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "medium",
+      "file": "flask-3.1.3/src/flask/testing.py",
+      "line": 9,
+      "snippet": "from urllib.parse import urlsplit",
+      "explanation": "Import du module réseau 'urllib.parse'"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/conftest.py",
+      "line": 19,
+      "snippet": "(os.environ, \"FLASK_ENV_FILE\", monkeypatch.notset),",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/conftest.py",
+      "line": 20,
+      "snippet": "(os.environ, \"FLASK_APP\", monkeypatch.notset),",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/conftest.py",
+      "line": 21,
+      "snippet": "(os.environ, \"FLASK_DEBUG\", monkeypatch.notset),",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/conftest.py",
+      "line": 22,
+      "snippet": "(os.environ, \"FLASK_RUN_FROM_CLI\", monkeypatch.notset),",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/conftest.py",
+      "line": 23,
+      "snippet": "(os.environ, \"WERKZEUG_RUN_MAIN\", monkeypatch.notset),",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/test_cli.py",
+      "line": 566,
+      "snippet": "assert \"FOO\" in os.environ",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/test_cli.py",
+      "line": 573,
+      "snippet": "assert \"FOO\" not in os.environ",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/test_cli.py",
+      "line": 579,
+      "snippet": "monkeypatch.setitem(os.environ, \"FLASK_SKIP_DOTENV\", \"1\")",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/test_cli.py",
+      "line": 581,
+      "snippet": "assert \"FOO\" not in os.environ",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/test_cli.py",
+      "line": 546,
+      "snippet": "assert os.environ[\"FOO\"] == \"env\"",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/test_cli.py",
+      "line": 548,
+      "snippet": "assert os.environ[\"BAR\"] == \"bar\"",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/test_cli.py",
+      "line": 550,
+      "snippet": "assert os.environ[\"SPAM\"] == \"1\"",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/test_cli.py",
+      "line": 552,
+      "snippet": "assert os.environ[\"EGGS\"] == \"3\"",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/test_cli.py",
+      "line": 554,
+      "snippet": "assert os.environ[\"HAM\"] == \"火腿\"",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/test_cli.py",
+      "line": 539,
+      "snippet": "monkeypatch._setitem.append((os.environ, item, notset))",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-005",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/test_cli.py",
+      "line": 562,
+      "snippet": "monkeypatch._setitem.append((os.environ, item, notset))",
+      "explanation": "Lecture des variables d'environnement (secrets potentiels) (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/type_check/typing_error_handler.py",
+      "line": 3,
+      "snippet": "from http import HTTPStatus",
+      "explanation": "Import du module réseau 'http' (fichier de test/doc : peu exécuté à l'installation)"
+    },
+    {
+      "rule": "SC-003",
+      "severity": "low",
+      "file": "flask-3.1.3/tests/type_check/typing_route.py",
+      "line": 4,
+      "snippet": "from http import HTTPStatus",
+      "explanation": "Import du module réseau 'http' (fichier de test/doc : peu exécuté à l'installation)"
+    }
+  ],
+  "timestamp": "2026-12-18T00:06:38.574046+00:00"
+}

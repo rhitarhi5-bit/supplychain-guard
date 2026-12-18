@@ -24,3 +24,6 @@ severity_multiplier:
 thresholds:
   medium: 30
   high: 60
+  
+  non_install_factor: 0.25
+non_install_cap: 45
