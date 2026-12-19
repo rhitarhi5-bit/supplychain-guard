@@ -13,6 +13,7 @@ from .fetch import FetchError, fetch_package
 from .rules.static_rules import scan_directory
 from .typosquat import check_name
 from .scoring import compute_verdict
+from .policy import evaluate_policy
 
 EXIT_CODES = {"LOW": 0, "MEDIUM": 1, "HIGH": 2}
 EXIT_ERROR = 3
@@ -40,18 +41,20 @@ def run_scan(root: Path) -> list:
 
 
 RECOMMENDATION = {
-    "LOW": "Installation autorisée (vérifier que la version est épinglée).",
-    "MEDIUM": "Revue manuelle requise avant installation.",
-    "HIGH": "REJETER : ne pas installer ce paquet.",
+    "ACCEPT": "Installation autorisée sous réserve du respect des contrôles de sécurité.",
+    "REVIEW": "Revue manuelle requise avant installation.",
+    "REJECT": "REJETER : ne pas installer ce paquet.",
 }
 
 
 def write_md(result: dict, path: Path) -> None:
     lines = [
-        f"# Rapport de scan : {result['package']} {result['version']}",
+         f"# Rapport de scan : {result['package']} {result['version']}",
         "",
-        f"- **Verdict : {result['verdict']}** (score {result['score']}/100)",
-        f"- **Recommandation** : {RECOMMENDATION[result['verdict']]}",
+         f"- **Verdict technique : {result['verdict']}** (score {result['score']}/100)",
+         f"- **Décision GRC : {result['decision']}**",
+         f"- **Recommandation :** {RECOMMENDATION[result['decision']]}",
+         f"- **Justifications :** {' '.join(result['decision_reasons'])}",
         f"- SHA-256 : `{result.get('sha256') or 'n/a'}`",
         f"- Date : {result['timestamp']}",
         f"- Nombre de findings : {len(result['findings'])}",
@@ -93,7 +96,8 @@ def append_audit(result: dict, path="reports/audit_log.jsonl") -> None:
         "sha256": result.get("sha256"),
         "score": result["score"],
         "verdict": result["verdict"],
-        "decision": {"LOW": "ACCEPT", "MEDIUM": "REVIEW", "HIGH": "REJECT"}[result["verdict"]],
+        "decision": result["decision"],
+        "decision_reasons": result["decision_reasons"],
         "rules": sorted({f["rule"] for f in result["findings"]}),
     }
     p = Path(path)
@@ -130,7 +134,13 @@ def main(argv=None) -> int:
 
         name, version = name_version(archive.name)
         findings = run_scan(root) + check_name(name)
+
+        # Calcul du risque technique
         score, verdict = compute_verdict(findings)
+
+        # Application de la politique GRC
+        policy_result = evaluate_policy(score)
+
         result = {
             "package": name,
             "version": version,
@@ -139,6 +149,8 @@ def main(argv=None) -> int:
             "verdict": verdict,
             "findings": findings,
             "timestamp": datetime.now(timezone.utc).isoformat(),
+            "decision": policy_result["decision"],
+            "decision_reasons": policy_result["reasons"],
         }
 
         if args.json_out:
@@ -147,10 +159,14 @@ def main(argv=None) -> int:
             out.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
         if args.md_out:
             write_md(result, Path(args.md_out))
-            
+
         append_audit(result)
         print(f"[{verdict}] {name} {version} - score {score} - {len(findings)} finding(s)")
-        return EXIT_CODES[verdict]
+        return {
+             "ACCEPT": 0,
+             "REVIEW": 1,
+             "REJECT": 2,
+               }[policy_result["decision"]]
 
     except (FetchError, ExtractionError) as e:
         print(f"Erreur : {e}", file=sys.stderr)

@@ -1,0 +1,81 @@
+
+# Supplychain-Guard - Dependency Validation Policy
+
+policy:
+  name: "Supplychain-Guard Dependency Validation Policy"
+  version: "1.0"
+  description: "Policy for validating Python dependencies before installation."
+
+# Scoring thresholds
+thresholds:
+  low:
+    min: 0
+    max: 29
+    decision: "ACCEPT"
+  medium:
+    min: 30
+    max: 59
+    decision: "REVIEW"
+  high:
+    min: 60
+    max: 100
+    decision: "REJECT"
+
+# Automatic rejection rules
+rules:
+  reject:
+    - condition: "score >= 60"
+      reason: "High-risk package"
+    - condition: "confirmed_typosquatting"
+      reason: "Package name impersonates a popular package"
+    - condition: "confirmed_malicious_install_script"
+      reason: "Suspicious installation behavior"
+    - condition: "unauthorized_source"
+      reason: "Package comes from an unauthorized source"
+
+  review:
+    - condition: "score >= 30 and score < 60"
+      reason: "Medium-risk package requires manual review"
+    - condition: "unknown_maintainer"
+      reason: "Package maintainer is not sufficiently verified"
+    - condition: "new_package"
+      reason: "Package requires additional verification"
+
+  accept:
+    - condition: "score < 30"
+      reason: "Low-risk package"
+
+# Integrity requirements
+integrity:
+  require_pinned_versions: true
+  require_sha256: true
+  require_authorized_source: true
+
+# Vulnerability management
+vulnerabilities:
+  audit_tool: "pip-audit"
+  block_critical: true
+  require_review_for_high: true
+  generate_sbom: true
+
+# Audit logging
+audit:
+  enabled: true
+  log_file: "reports/audit_log.jsonl"
+  record:
+    - date
+    - package
+    - version
+    - source
+    - sha256
+    - score
+    - verdict
+    - decision
+    - triggered_rules
+
+# Manual review
+manual_review:
+  enabled: true
+  require_justification: true
+  require_approval: true
+  record_exception: true
