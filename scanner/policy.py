@@ -68,16 +68,18 @@ def evaluate_policy(score, policy=None, checks=None):
     if score >= thresholds["high"]["min"]:
         decision = "REJECT"
         reasons.append("Score de risque élevé.")
+
     elif score >= thresholds["medium"]["min"]:
         decision = "REVIEW"
         reasons.append("Score de risque moyen.")
+
     else:
         decision = "ACCEPT"
         reasons.append("Score de risque faible.")
 
     # Une vérification complémentaire peut imposer REVIEW,
     # mais ne peut pas annuler un REJECT.
-    if reasons and decision == "ACCEPT" and any(
+    if decision == "ACCEPT" and any(
         checks.get(condition) is True
         for condition in review_conditions
     ):
